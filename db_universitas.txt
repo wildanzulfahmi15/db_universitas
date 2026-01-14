@@ -1,0 +1,121 @@
+
+D:\laragon\bin\mysql\mysql-8.4.3-winx64\bin>mysql -u root
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 526
+Server version: 8.4.3 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database db_universitas;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use db_universitas;
+Database changed
+mysql> create table mahasiswa(
+    -> id int primary key auto_increment,
+    -> nama_mahasiswa varchar(20),
+    -> tempat_lahir varchar(50),
+    -> alamat text,
+    -> jurusan varchar(50),
+    -> tahun_masuk varchar(5));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into mahasiswa(nama_mahasiswa,tempat_lahir,alamat,jurusan,tahun_masuk) values
+    -> ('BABA','Bogor','Puri Nirwana 3','Kedokteran Gigi', '2026'),
+    -> ('BIBI','Bigir','Piri Nirwini 3','Kedokteran Gigi', '2026'),
+    -> ('BUBU','Bugur','Puru Nurwunu 3','Ilmu komunikasi', '2026'),
+    -> ('BEBE','Bagar','Para Narwana 3','Ilmu komunikasi', '2026'),
+    -> ('BOBO','Beger','Pere Nerwene 3','Sastra Inggris', '2026');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from mahasiswa;
++----+----------------+--------------+----------------+-----------------+-------------+
+| id | nama_mahasiswa | tempat_lahir | alamat         | jurusan         | tahun_masuk |
++----+----------------+--------------+----------------+-----------------+-------------+
+|  1 | BABA           | Bogor        | Puri Nirwana 3 | Kedokteran Gigi | 2026        |
+|  2 | BIBI           | Bigir        | Piri Nirwini 3 | Kedokteran Gigi | 2026        |
+|  3 | BUBU           | Bugur        | Puru Nurwunu 3 | Ilmu komunikasi | 2026        |
+|  4 | BEBE           | Bagar        | Para Narwana 3 | Ilmu komunikasi | 2026        |
+|  5 | BOBO           | Beger        | Pere Nerwene 3 | Sastra Inggris  | 2026        |
++----+----------------+--------------+----------------+-----------------+-------------+
+5 rows in set (0.00 sec)
+
+mysql> update mahasiswa set tempat_lahir='solo', alamat='solo' where id=4;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> delete from mahasiswa where id=5;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from mahasiswa;
++----+----------------+--------------+----------------+-----------------+-------------+
+| id | nama_mahasiswa | tempat_lahir | alamat         | jurusan         | tahun_masuk |
++----+----------------+--------------+----------------+-----------------+-------------+
+|  1 | BABA           | Bogor        | Puri Nirwana 3 | Kedokteran Gigi | 2026        |
+|  2 | BIBI           | Bigir        | Piri Nirwini 3 | Kedokteran Gigi | 2026        |
+|  3 | BUBU           | Bugur        | Puru Nurwunu 3 | Ilmu komunikasi | 2026        |
+|  4 | BEBE           | solo         | solo           | Ilmu komunikasi | 2026        |
++----+----------------+--------------+----------------+-----------------+-------------+
+4 rows in set (0.00 sec)
+
+mysql> select nama_mahasiswa, jurusan from mahasiswa;
++----------------+-----------------+
+| nama_mahasiswa | jurusan         |
++----------------+-----------------+
+| BABA           | Kedokteran Gigi |
+| BIBI           | Kedokteran Gigi |
+| BUBU           | Ilmu komunikasi |
+| BEBE           | Ilmu komunikasi |
++----------------+-----------------+
+4 rows in set (0.00 sec)
+
+mysql> select distinct tempat_lahir from mahasiswa;
++--------------+
+| tempat_lahir |
++--------------+
+| Bogor        |
+| Bigir        |
+| Bugur        |
+| solo         |
++--------------+
+4 rows in set (0.00 sec)
+
+mysql> select nama_mahasiswa, alamat, jurusan from mahasiswa order by alamat desc;
++----------------+----------------+-----------------+
+| nama_mahasiswa | alamat         | jurusan         |
++----------------+----------------+-----------------+
+| BEBE           | solo           | Ilmu komunikasi |
+| BUBU           | Puru Nurwunu 3 | Ilmu komunikasi |
+| BABA           | Puri Nirwana 3 | Kedokteran Gigi |
+| BIBI           | Piri Nirwini 3 | Kedokteran Gigi |
++----------------+----------------+-----------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from mahasiswa order by nama_mahasiswa desc, alamat asc;
++----+----------------+--------------+----------------+-----------------+-------------+
+| id | nama_mahasiswa | tempat_lahir | alamat         | jurusan         | tahun_masuk |
++----+----------------+--------------+----------------+-----------------+-------------+
+|  3 | BUBU           | Bugur        | Puru Nurwunu 3 | Ilmu komunikasi | 2026        |
+|  2 | BIBI           | Bigir        | Piri Nirwini 3 | Kedokteran Gigi | 2026        |
+|  4 | BEBE           | solo         | solo           | Ilmu komunikasi | 2026        |
+|  1 | BABA           | Bogor        | Puri Nirwana 3 | Kedokteran Gigi | 2026        |
++----+----------------+--------------+----------------+-----------------+-------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from mahasiswa where jurusan='Ilmu komunikasi' order by nama_mahasiswa desc;
++----+----------------+--------------+----------------+-----------------+-------------+
+| id | nama_mahasiswa | tempat_lahir | alamat         | jurusan         | tahun_masuk |
++----+----------------+--------------+----------------+-----------------+-------------+
+|  3 | BUBU           | Bugur        | Puru Nurwunu 3 | Ilmu komunikasi | 2026        |
+|  4 | BEBE           | solo         | solo           | Ilmu komunikasi | 2026        |
++----+----------------+--------------+----------------+-----------------+-------------+
+2 rows in set (0.00 sec)
+
+mysql>
